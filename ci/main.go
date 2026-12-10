@@ -273,7 +273,7 @@ func (m *CorednsPluginsCi) TestPlugin(ctx context.Context, source *dagger.Direct
 // v2.14.0 is the first release built with go1.27 (v2.12.2 was built with
 // go1.26.2 and hit the exact same "build's Go version is lower than the
 // targeted Go version" refusal once go.mod moved to 1.27.0).
-const golangciLintImage = "golangci/golangci-lint:v2.15.0-alpine"
+const golangciLintImage = "golangci/golangci-lint:v2.16.0-alpine"
 
 // LintPlugin runs golangci-lint on the plugin. Upgraded from a bare `go vet`
 // (which only ever caught the small, non-security subset go vet's analyzers
