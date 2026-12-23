@@ -566,7 +566,13 @@ func (m *CorednsPluginsCi) BuildCoredns(ctx context.Context, source *dagger.Dire
 		// this line is the only place its floor can live: GO-2026-6865, High,
 		// fixed in 1.20.2, failed the image's grype gate at 1.20.1.
 		WithExec([]string{"go", "get", "golang.org/x/text@v0.41.0", "google.golang.org/grpc@v1.83.2",
-			"go.etcd.io/etcd/client/pkg/v3@v3.6.15", "github.com/klauspost/compress@v1.20.2"}).
+			"go.etcd.io/etcd/client/pkg/v3@v3.6.15", "github.com/klauspost/compress@v1.20.2",
+			// CoreDNS 1.14.7 vendors grpc-gateway v2.27.4 (GHSA-6gx8-r37x-4vw8,
+			// Critical, fixed 2.29.0) and otel 1.44. CoreDNS 1.15.0 would fix them
+			// but adds a stock dynupdate plugin that collides with ours
+			// ("Duplicate entry dynupdate"). Drop when a CoreDNS bump carries both.
+			"github.com/grpc-ecosystem/grpc-gateway/v2@v2.29.0",
+			"go.opentelemetry.io/otel@v1.47.0", "go.opentelemetry.io/otel/trace@v1.47.0"}).
 		// Build the whole binary against our miekg/dns fork. Upstream
 		// v1.1.73 cannot unpack the empty ZONEVERSION option a conformant
 		// RFC 9660 query carries, so CoreDNS's server answers FORMERR before
