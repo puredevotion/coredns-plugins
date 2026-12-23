@@ -34,7 +34,7 @@ concurrency:
 
 env:
   # Upstream CoreDNS the plugins are compiled into; was hardcoded in homelab.
-  COREDNS_VERSION: "1.14.7"
+  COREDNS_VERSION: "1.15.0"
   DAGGER_VERSION: "0.21.12"
   DAGGER_SHA256: "1c8a2949b461c488506e5e668d6e3a0ff3b90ad588fb151f9a8fe77845bc9d7f"
   SYFT_VERSION: "1.57.2"
