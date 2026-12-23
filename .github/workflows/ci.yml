@@ -535,7 +535,7 @@ jobs:
         run: |
           set -euo pipefail
           dagger --silent call containerize \
-            --source=.. --coredns-version=1.14.6 \
+            --source=.. --coredns-version=1.15.0 \
             export --path=../coredns-plugins.tar
           cd ..
           ls -la coredns-plugins.tar
