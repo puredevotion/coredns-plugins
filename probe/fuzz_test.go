@@ -168,6 +168,7 @@ func FuzzParseReport(f *testing.F) {
 	f.Add("_er.1.x.7._er."+agent, ".", ".")
 	f.Add("_er.99999.x.7._er."+agent, agent, "")
 	f.Add("_er.+1.x.7._er."+agent, agent, "")
+	f.Add("_er.0....0._er."+agent, agent, "")
 	f.Add("garbage", agent, "x.")
 	for _, s := range stringSeeds(f) {
 		f.Add(s, agent, "")

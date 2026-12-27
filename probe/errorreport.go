@@ -3,6 +3,7 @@ package probe
 import (
 	"errors"
 	"net/netip"
+	"slices"
 	"strconv"
 	"strings"
 	"time"
@@ -227,7 +228,8 @@ func parseReportLabels(name, agent string) (qtype, ede uint16, qn string, err er
 	}
 
 	reported := labels[2 : len(labels)-2]
-	if len(reported) == 0 {
+	// The wire format has no empty label inside a name.
+	if len(reported) == 0 || slices.Contains(reported, "") {
 		return 0, 0, "", ErrBadReport
 	}
 	qn = dns.Fqdn(strings.Join(reported, "."))
