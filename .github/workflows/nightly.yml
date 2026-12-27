@@ -130,7 +130,9 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
         with:
           fetch-depth: 0
-      - run: |
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
           set -euo pipefail
           for attempt in 1 2 3 4 5; do
             gh release download "v${GITLEAKS_VERSION}" -R gitleaks/gitleaks -p "gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz" -O /tmp/gitleaks.tar.gz --clobber && break
@@ -146,7 +148,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
-      - run: |
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
           set -euo pipefail
           for attempt in 1 2 3 4 5; do
             gh release download "v${OPENGREP_VERSION}" -R opengrep/opengrep -p "opengrep_manylinux_x86" -O /tmp/opengrep --clobber && break
