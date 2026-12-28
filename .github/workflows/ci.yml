@@ -456,7 +456,7 @@ jobs:
         run: grype "sbom:${{ matrix.plugin }}/sbom.cdx.json" --fail-on high
 
   opengrep:
-    # Mirrors ci/main.go's OpengrepScan and homelab's ci/dagger module: broad
+    # Mirrors ci/main.go's OpengrepScan: broad
     # static-analysis coverage (injection, unsafe deserialization, hardcoded
     # crypto) beyond golangci-lint's gosec linter. Same Opengrep version and
     # rule source across the ecosystem.
