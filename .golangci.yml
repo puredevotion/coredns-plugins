@@ -1,6 +1,5 @@
 # golangci-lint config, shared shape across every Go repo in this ecosystem
-# (dafs's ci/ module, homelab's ci/dagger + experiments/ra-dnr, kithl/backend,
-# cardwallet/server) — one consistent strict lint/SAST bar regardless of
+# (dafs, addr.tools, ...): one consistent strict lint/SAST bar regardless of
 # which repo is public.
 #
 # v2 schema. Single root config picked up by golangci-lint walking up from
